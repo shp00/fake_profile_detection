@@ -4,7 +4,7 @@ from django.shortcuts import render
 
 # Create your views here.
 from django.shortcuts import render
-from .detection import detect_email_profile, get_country_from_domain # Assuming get_country_from_domain is in detection.py
+from .detection import detect_email_profile, get_country_from_domain
 
 def email_landing_page(request):
     """

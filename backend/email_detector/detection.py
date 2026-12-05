@@ -1,7 +1,7 @@
 
 import requests
 import re
-import dns.resolver # type: ignore
+import dns.resolver
 
 # 
 # ---------- Configuration Constants ----------
@@ -136,9 +136,9 @@ def has_mx_record(domain: str) -> bool:
     """Checks if a domain has MX (Mail Exchange) records."""
     try:
         # Use the DNS resolver to check for MX records
-        dns.resolver.resolve(domain, 'MX') # type: ignore
+        dns.resolver.resolve(domain, 'MX')
         return True
-    except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN, dns.resolver.LifetimeTimeout, dns.resolver.YXDOMAIN): # type: ignore
+    except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN, dns.resolver.LifetimeTimeout, dns.resolver.YXDOMAIN):
         return False
     except Exception: # Catch any other unexpected DNS errors
         # Log this exception in a real application
@@ -392,8 +392,8 @@ def detect_email_profile(email: str) -> dict:
         })
         # Add a special verdict for emails with zero penalty from trusted providers
         if total_penalty_score == 0 and is_trusted_provider:
-             result["verdict"] = "✅ Looks highly legitimate." # This will override the above verdict
-             result["emoji"] = "✅" # Ensure emoji is consistent for this case
+             result["verdict"] = "✅ Looks highly legitimate."
+             result["emoji"] = "✅"
 
 
     return result

@@ -23,9 +23,8 @@ def detect_profile(request):
             err = str(e)
             if "404" in err or "401" in err or "login" in err.lower() or "JSON Query" in err:
                 message = (
-                    f"Instagram blocked anonymous lookup for @{username}. "
-                    "This is a limitation of Instagram’s public web API, not a crash in the app. "
-                    "Try again later, or use a different username."
+                    f"Could not load @{username}. Instagram did not return this profile. "
+                    "Check the username and try again."
                 )
             else:
                 message = f"Could not retrieve profile data for @{username}: {err}"

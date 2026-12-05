@@ -185,7 +185,7 @@
     <div class="container">
         <h1>📧 Email Fake Profile Detector</h1>
 
-        <form method="POST" action="{% url 'detect_email' %}"> {# Assuming you have a URL named 'detect_email' #}
+        <form method="POST" action="{% url 'detect_email' %}">
             {% csrf_token %}
             <div class="form-row">
                 <label for="email_username_input">Email Address:</label>

@@ -35,10 +35,10 @@ def calculate_fakeness(user):
     # Account age check
     created_at = user.created_at
     if created_at:
-        if created_at.tzinfo is None:  # <<< UPDATED: Ensure created_at is timezone-aware
+        if created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
 
-        account_age_days = (datetime.now(timezone.utc) - created_at).days  # <<< UPDATED: changed utcnow() to now(timezone.utc)
+        account_age_days = (datetime.now(timezone.utc) - created_at).days
 
         if account_age_days < 90:
             score += 20
